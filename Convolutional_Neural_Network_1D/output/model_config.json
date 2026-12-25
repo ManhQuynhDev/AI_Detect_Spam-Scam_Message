@@ -1,0 +1,19 @@
+{
+  "model": "TextCNN1D",
+  "architecture": {
+    "embedding_dim": 128,
+    "num_filters": 64,
+    "kernel_sizes": [
+      3,
+      4,
+      5
+    ],
+    "dropout": 0.3
+  },
+  "max_length": 99,
+  "decision_threshold": 0.7728244066238403,
+  "positive_label": 1,
+  "vocabulary_size": 4066,
+  "tokenization": "regex tokenization after Vietnamese diacritic normalization; vocabulary learned from train only",
+  "selection_metric": "validation Spam/Scam F1; final threshold selected from 3-fold out-of-fold train+validation probabilities"
+}

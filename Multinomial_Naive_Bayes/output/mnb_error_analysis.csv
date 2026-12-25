@@ -1,0 +1,4 @@
+﻿message_id,category,message,actual_label,actual_name,predicted_label,prediction,spam_probability,threshold,error_type,error_interpretation
+TEST_003,Fake Banking,Tai khoan cua ban se bi khoa. Truy cap http://example.com de xac minh thong tin ngay.,1,SPAM/SCAM,0,HAM,0.209114,0.288939,FALSE_NEGATIVE,Spam/Scam bị dự đoán thành HAM (bỏ sót).
+TEST_006,Suspicious URL,Nhan qua tang mien phi. Bam vao lien ket http://example.com va nhap thong tin ca nhan de nhan qua.,1,SPAM/SCAM,0,HAM,0.075709,0.288939,FALSE_NEGATIVE,Spam/Scam bị dự đoán thành HAM (bỏ sót).
+TEST_009,Impersonation,Chung toi la co quan chuc nang. Ban can cung cap mat khau va ma OTP de xac minh danh tinh.,1,SPAM/SCAM,0,HAM,0.166549,0.288939,FALSE_NEGATIVE,Spam/Scam bị dự đoán thành HAM (bỏ sót).

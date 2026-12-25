@@ -1,0 +1,25 @@
+{
+    "experiment": "Unicode NFKC normalization",
+    "model": "MultinomialNB",
+    "alpha": 0.1,
+    "threshold": 0.28,
+    "positive_label": 1,
+    "min_spam_precision": 0.9,
+    "max_features": 30000,
+    "ngram_range": [
+        1,
+        2
+    ],
+    "lowercase": true,
+    "sublinear_tf": true,
+    "min_df": 1,
+    "max_df": 1.0,
+    "normalization": [
+        "Unicode NFKC",
+        "remove zero-width and soft-hyphen characters",
+        "collapse whitespace",
+        "preserve punctuation and URLs"
+    ],
+    "selection_rule": "Highest Validation Spam Recall subject to Spam Precision >= 0.90; tie-break by F1 then Precision",
+    "test_evaluated": false
+}

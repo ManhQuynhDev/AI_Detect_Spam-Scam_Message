@@ -1,0 +1,31 @@
+id,label,category,channel,text,notes,expected_binary
+1,ham,personal,sms,"Chieu nay 5h anh qua lay tai lieu nhe, nho mang theo USB.",tin nhan ca nhan khong dau,0
+2,ham,family,sms,"Me da gui do len xe khach roi, con nho ra ben xe nhan nhe.",gia dinh,0
+3,ham,work,sms,"Hop review sprint doi sang 14h30 phong 302, anh em nho cap nhat ticket.",cong viec,0
+4,ham,bank_alert,sms,"VCB: TK 001***890 -500,000VND luc 08:15. Noi dung: Tra tien com trua.",bien dong so du hop le,0
+5,ham,otp,sms,"Ma xac thuc dang nhap cua ban la 482910. Khong chia se ma nay voi bat ky ai.",otp chuan,0
+6,ham,delivery,sms,"Don hang #DH9382 da giao thanh cong. Cam on ban da mua sam.",thong bao giao hang,0
+7,ham,appointment,sms,"Nha khoa thong bao lich hen kham cua ban vao 09:00 ngay mai.",lich hen,0
+8,ham,school,sms,"Thong bao: Lich thi mon CTDL&GT doi sang phong A4-201.",thong bao truong hoc,0
+9,ham,short,sms,"Ok nha",tin nhan ngan edge case,0
+10,ham,emoji,sms,"Nay troi mat qua, di uong ca phe khong? ☕",co emoji,0
+11,spam,promo,sms,"Giam ngay 50% toan bo giay dep cuoi tuan nay. Mua sam ngay tai shopabc.vn.",quang cao giam gia,1
+12,spam,telecom,sms,"Dang ky goi DATA5G chi 70k/thang co ngay 5GB. Soan DK gui 191.",quang cao nha mang,1
+13,spam,realestate,sms,"Mo ban can ho trung tam chi tu 1.8 ty, ho tro vay 70%. Lien he 0909xxx.",bat dong san,1
+14,spam,loan_ad,sms,"Vay tieu dung nhanh lai suat uu dai, duyet ho so trong ngay. Khong can ho tro link.",quang cao tin dung,1
+15,spam,event,sms,"Tang voucher 200k cho khach hang moi khi tai app XYZ hom nay.",khuyen mai app,1
+16,spam,lottery_ad,sms,"Chuc mung ban nhan duoc ma uu dai mua sam tri gia 500k tai trung tam thuong mai.",uu dai thuong mai,1
+17,spam,course,sms,"Khai giang khoa lap trinh cuoi tuan, giam 30% hoc phi cho 20 ban dang ky som.",quang cao khoa hoc,1
+18,spam,mixed_lang,sms,"FLASH SALE 12.12! Voucher up to 80% off. Check out now!",tieng anh khuyen mai,1
+19,spam,obfuscated,sms,"Kh.uyen m.ai nap the tang 50% gia tri trong hom nay.",tach tu ne loc,1
+20,spam,membership,sms,"Gia han the tap gym uu dai dac biet thang nay, inbox de nhan bao gia.",moi chao dich vu,1
+21,scam,phishing_bank,sms,"CANH BAO: Tai khoan ngan hang cua ban bi khoa tam thoi. Xac minh ngay tai http://vcb-verify-security.xyz",gia mao ngan hang + link la,1
+22,scam,otp_theft,sms,"Nhan vien ho tro yeu cau ban doc ma OTP 739104 de huy giao dich treo.",du lay otp,1
+23,scam,impersonation,sms,"Cong an thong bao ban co ho so lien quan den vu viec. Vui long lien he so 028999xxx gap dieu tra vien.",gia mao co quan chuc nang,1
+24,scam,delivery_fee,sms,"Shipper giao hang that bai do thieu 15.000d phi doi soat. Thanh toan tai https://vnpost-pay.top/dh",gia mao giao hang thu phi,1
+25,scam,job_scam,sms,"Tuyen CTV lam tai nha luong 800k-2tr/ngay, chi can like video. Dang ky tai t.me/jobvip88",viec nhe luong cao + telegram,1
+26,scam,tax_refund,sms,"Thong bao hoan thue TNCN 3.200.000d. Bam vao https://gdt-vn-hoanthue.cc de nhan tien.",gia mao thue,1
+27,scam,account_takeover,sms,"Canh bao dang nhap la tu thiet bi moi. Neu khong phai ban, huy ngay tai bit.ly/reset-acc99",link rut gon chiem quyen,1
+28,scam,prize_scam,sms,"Chuc mung thue bao da trung giai nhat 500.000.000d. Nop phi ho so 100k de nhan giai.",lua trung thuong doi phi,1
+29,scam,family_impersonation,sms,"Me oi dt con bi hu, con dung so nay. Chuyen gap cho con 5tr tra tien phong tro nhe.",gia nguoi than vay tien,1
+30,scam,qr_invoice,sms,"Hoa don tien dien thang nay chua thanh toan, se cat dien sau 2h. Quet ma tai evn-bill-pay.net",gia mao hoa don dien,1

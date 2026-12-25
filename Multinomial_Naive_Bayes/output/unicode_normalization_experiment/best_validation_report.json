@@ -1,0 +1,15 @@
+{
+    "alpha": 0.1,
+    "threshold": 0.28,
+    "accuracy": 0.9414715719063546,
+    "spam_precision": 0.9025974025974026,
+    "spam_recall": 0.8742138364779874,
+    "spam_f1": 0.8881789137380192,
+    "roc_auc": 0.9850217045601065,
+    "average_precision": 0.960141841537106,
+    "TN": 424,
+    "FP": 15,
+    "FN": 20,
+    "TP": 139,
+    "vocabulary_size": 25217
+}

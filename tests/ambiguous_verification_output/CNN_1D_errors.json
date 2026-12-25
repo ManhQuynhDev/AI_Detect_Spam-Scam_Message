@@ -1,0 +1,22 @@
+[
+  {
+    "id": 308,
+    "message": "Ban da trung xe may. Can nop 250.000d phi ho so de nhan thuong.",
+    "error": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
+  },
+  {
+    "id": 309,
+    "message": "Con oi may bi hu, dung so nay va chuyen gap 7 trieu tra phong tro.",
+    "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+  },
+  {
+    "id": 310,
+    "message": "Hoa don dien sap bi cat. Quet QR tai evn-billing-pay.net de thanh toan.",
+    "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+  },
+  {
+    "id": 311,
+    "message": "Bao nhieu tai khoan cua ban da bi khoa. Bam vao https://bit.ly/vietcombank-reset.",
+    "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+  }
+]

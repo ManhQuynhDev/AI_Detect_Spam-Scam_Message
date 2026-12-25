@@ -1,0 +1,35 @@
+{
+  "accuracy": 0.9632721202003339,
+  "precision_spam": 0.9156626506024096,
+  "recall_spam": 0.95,
+  "f1_spam": 0.9325153374233128,
+  "roc_auc": 0.9932374715261959,
+  "average_precision": 0.9848170057256026,
+  "threshold": 0.38209186417721586,
+  "confusion_matrix": [
+    [
+      425,
+      14
+    ],
+    [
+      8,
+      152
+    ]
+  ],
+  "balanced_objective": 0.9485958192078824,
+  "selected_parameters": {
+    "max_depth": 24,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample"
+  },
+  "n_estimators": 500,
+  "train_count": 1794,
+  "validation_count": 598,
+  "train_validation_count": 2392,
+  "test_count": 599,
+  "feature_count": 808,
+  "validation_balanced_objective": 0.9483316674548102,
+  "train_validation_oof_balanced_objective": 0.9235228049588563,
+  "threshold_selection": "out-of-fold train+validation mean of accuracy, Spam F1 and Spam recall"
+}

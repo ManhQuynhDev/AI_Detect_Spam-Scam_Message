@@ -1,0 +1,32 @@
+{
+    "split": "test",
+    "threshold": 0.28893932293780406,
+    "test_size": 599,
+    "TN": 429,
+    "FP": 10,
+    "FN": 13,
+    "TP": 147,
+    "false_negative_count": 13,
+    "false_negative_ids": [
+        "COM_1063",
+        "COM_1195",
+        "COM_1731",
+        "COM_2010",
+        "COM_258",
+        "COM_2062",
+        "COM_1555",
+        "COM_820",
+        "COM_1504",
+        "COM_2047",
+        "TE_048",
+        "COM_1468",
+        "COM_1752"
+    ],
+    "outputs": {
+        "false_negative_messages": "E:\\AI\\AI_Detect_Spam-Scam_Message\\Multinomial_Naive_Bayes\\output\\false_negative_analysis\\test_false_negatives.csv",
+        "false_negative_summary": "E:\\AI\\AI_Detect_Spam-Scam_Message\\Multinomial_Naive_Bayes\\output\\false_negative_analysis\\false_negative_summary.csv",
+        "feature_evidence": "E:\\AI\\AI_Detect_Spam-Scam_Message\\Multinomial_Naive_Bayes\\output\\false_negative_analysis\\false_negative_feature_evidence.csv",
+        "oov_tokens": "E:\\AI\\AI_Detect_Spam-Scam_Message\\Multinomial_Naive_Bayes\\output\\false_negative_analysis\\false_negative_oov_tokens.csv"
+    },
+    "warning": "Test set is for final evaluation/error analysis only. Do not tune model or threshold based on these errors."
+}

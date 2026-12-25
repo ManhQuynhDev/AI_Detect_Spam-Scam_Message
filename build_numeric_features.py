@@ -46,7 +46,7 @@ ACCOUNT_KEYWORDS = [
 ]
 
 URL_PATTERN = re.compile(
-    r"(https?://|www\.|[a-zA-Z0-9-]+\.(com|vn|net|org)\b)",
+    r"(https?://|www\.|(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b)",
     re.IGNORECASE
 )
 

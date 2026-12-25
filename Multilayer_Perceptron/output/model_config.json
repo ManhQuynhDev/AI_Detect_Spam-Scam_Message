@@ -1,0 +1,17 @@
+{
+  "model": "MLPClassifier",
+  "vectorizer": "word TF-IDF",
+  "hidden_layer_sizes": [
+    64
+  ],
+  "alpha": 0.001,
+  "decision_threshold": 0.4346655607223511,
+  "positive_label": 1,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "max_features": 30000,
+  "text_column": "text_clean",
+  "selection_metric": "validation Spam/Scam F1; final threshold selected from 3-fold out-of-fold train+validation probabilities"
+}

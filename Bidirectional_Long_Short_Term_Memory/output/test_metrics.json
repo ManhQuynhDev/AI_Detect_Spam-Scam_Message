@@ -1,0 +1,18 @@
+{
+  "accuracy": 0.9766277128547579,
+  "precision_spam": 0.9244186046511628,
+  "recall_spam": 0.99375,
+  "f1_spam": 0.9578313253012049,
+  "roc_auc": 0.9982061503416857,
+  "average_precision": 0.9945906388298986,
+  "embedding_dim": 128,
+  "hidden_size": 64,
+  "dropout": 0.3,
+  "epochs": 8,
+  "decision_threshold": 0.7354545593261719,
+  "vocabulary_size": 4066,
+  "max_length": 99,
+  "train_count": 1794,
+  "validation_count": 598,
+  "test_count": 599
+}

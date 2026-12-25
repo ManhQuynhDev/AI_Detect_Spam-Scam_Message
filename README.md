@@ -443,6 +443,26 @@ val_predictions = model.predict(X_val)
 print(classification_report(y_val, val_predictions))
 ```
 
+Với văn bản tin nhắn thô, script Logistic Regression dùng TF-IDF
+unigram/bigram, chọn `C`, `class_weight` và ngưỡng theo F1 Spam/Scam trên
+validation; tập test chỉ dùng để đánh giá cuối. Huấn luyện, đánh giá và
+dự đoán một tin nhắn:
+
+```powershell
+.\venv\Scripts\python.exe .\Logistic_Regression\train_logistic_regression.py
+.\venv\Scripts\python.exe .\Logistic_Regression\train_logistic_regression.py --text "Tin nhắn cần kiểm tra"
+```
+
+Các tin nhắn đã được xác nhận nhãn thủ công có thể thêm vào
+`Logistic_Regression/manual_training_examples.csv` với hai cột
+`text_clean,label` (0 = Ham, 1 = Spam/Scam). Chúng chỉ được thêm vào tập
+train; script từ chối các tin nhắn trùng dữ liệu nguồn để tránh rò rỉ
+validation/test.
+
+Mô hình, cấu hình ngưỡng và báo cáo được lưu trong
+`Logistic_Regression/output/`. Sau khi huấn luyện, có thể chọn
+**Logistic Regression • TF-IDF** trong menu kiểm tra của ứng dụng.
+
 ### 6.2 Linear SVM
 
 Phù hợp với dữ liệu nhiều chiều. `LinearSVC` không cung cấp
@@ -465,11 +485,52 @@ val_predictions = model.predict(X_val)
 print(classification_report(y_val, val_predictions))
 ```
 
+Với văn bản tin nhắn thô, script dưới đây tự tạo TF-IDF từ `text_clean`,
+chọn `C` theo F1 của lớp Spam/Scam trên validation, sau đó đánh giá một
+lần trên test và lưu mô hình cùng báo cáo:
+
+```powershell
+.\venv\Scripts\python.exe .\Linear_SVM\Linear_support_vector_machine.py
+.\venv\Scripts\python.exe .\Linear_SVM\Linear_support_vector_machine.py --text "Tin nhắn cần kiểm tra"
+```
+
+Script so sánh TF-IDF word-only với cấu hình kết hợp word và character
+n-gram, đồng thời chọn `C`, `class_weight` và ngưỡng phân loại theo F1
+Spam/Scam trên validation và dự đoán out-of-fold. Mô hình và báo cáo được
+lưu trong `Linear_SVM/output/`. `decision_score` là điểm có dấu được so
+sánh với ngưỡng đã lưu, không phải xác suất.
+
 ### 6.3 Random Forest
 
 Có thể dùng để so sánh với mô hình tuyến tính và đánh giá khả năng học
 quan hệ phi tuyến. Với dữ liệu 808 chiều và số mẫu hiện tại, cần kiểm
 soát độ phức tạp để tránh overfitting.
+
+Huấn luyện bằng các đặc trưng đã mã hóa trong `output/splits/` (embedding
+768 chiều nối với 40 đặc trưng số; Random Forest không cần chuẩn hóa):
+
+```powershell
+.\venv\Scripts\python.exe .\Random_Forest\train_random_forest.py
+```
+
+Script tìm cấu hình trên validation theo trung bình của accuracy, Spam F1
+và Spam recall; ngưỡng cuối được chọn từ dự đoán out-of-fold trên
+train+validation. Test chỉ dùng để đánh giá cuối. Model cùng metrics,
+confusion matrix, dự đoán test và feature importance được lưu trong
+`Random_Forest/output/`.
+
+Kiểm tra trực tiếp một tin nhắn bằng model đã huấn luyện:
+
+```powershell
+.\venv\Scripts\python.exe .\Random_Forest\perdict_train_random_forest.py --text "Tin nhắn cần kiểm tra"
+```
+
+Predictor tự tạo embedding mBERT và các đặc trưng số/ngữ cảnh theo đúng
+thứ tự mà model đã dùng khi train. Ngoài điểm dự đoán của Random Forest,
+predictor áp dụng quy tắc cảnh báo cho thông báo khẳng định người nhận đã
+trúng giải kèm liên kết nhận thưởng hoặc yêu cầu tiền cọc. Kết quả có
+`rule_based_override` để phân biệt cảnh báo theo quy tắc với điểm mô hình;
+`spam_probability` vẫn là điểm gốc của Random Forest.
 
 ``` python
 from sklearn.ensemble import RandomForestClassifier
@@ -491,9 +552,83 @@ val_predictions = model.predict(X_val)
 print(classification_report(y_val, val_predictions))
 ```
 
-Các đoạn code trên là ví dụ baseline, chưa phải kết quả thực nghiệm của
-dự án. Cần chạy trên môi trường thực tế, lưu mô hình và so sánh trên
-cùng validation set.
+Đoạn code trên chỉ minh họa baseline đơn giản. Để huấn luyện và đánh giá
+trên các split của dự án, chạy script ở trên; kết quả thực nghiệm được
+lưu trong `Random_Forest/output/`.
+
+### 6.4 Multilayer Perceptron với TF-IDF
+
+Mô hình MLP nhận vector TF-IDF word unigram/bigram làm đầu vào, qua các
+tầng ẩn ReLU để học quan hệ phi tuyến giữa từ/cụm từ và nhãn. Script so
+sánh số tầng, số neuron và mức regularization `alpha` trên validation;
+ngưỡng phân loại cuối được chọn từ dự đoán out-of-fold trên train và
+validation. Test chỉ được dùng cho đánh giá cuối.
+
+Huấn luyện, đánh giá và dự đoán một tin nhắn:
+
+```powershell
+.\venv\Scripts\python.exe .\Multilayer_Perceptron\train_multilayer_perceptron.py
+.\venv\Scripts\python.exe .\Multilayer_Perceptron\train_multilayer_perceptron.py --text "Tin nhắn cần kiểm tra"
+```
+
+Nhãn `0` là Ham, `1` là Spam/Scam. Model, cấu hình, các thử nghiệm
+validation, chỉ số test, confusion matrix và dự đoán test được lưu trong
+`Multilayer_Perceptron/output/`.
+
+### 6.5 CNN một chiều với token và embedding
+
+Script CNN chuẩn hóa và token hóa văn bản, tạo vocabulary chỉ từ tập
+train, ánh xạ token thành ID, rồi dùng embedding học được và các Conv1D
+kernel 3/4/5 để nhận diện mẫu từ/cụm từ. Mô hình chọn embedding dimension
+và dropout trên validation; tập test chỉ dùng đánh giá cuối.
+
+Huấn luyện, đánh giá và dự đoán một tin nhắn:
+
+```powershell
+.\venv\Scripts\python.exe .\Convolutional_Neural_Network_1D\train_convolutional_neural_network_1d.py
+.\venv\Scripts\python.exe .\Convolutional_Neural_Network_1D\train_convolutional_neural_network_1d.py --text "Tin nhắn cần kiểm tra"
+```
+
+Có thể đổi thiết bị bằng `--device auto|cpu|cuda` và số epoch tối đa bằng
+`--epochs`. Model, vocabulary, cấu hình và các báo cáo được lưu trong
+`Convolutional_Neural_Network_1D/output/`.
+
+### 6.6 LSTM với chuỗi token và embedding
+
+Script tạo vocabulary chỉ từ dữ liệu huấn luyện, ánh xạ tin nhắn thành
+chuỗi ID có padding, rồi đưa embedding vào LSTM để học quan hệ tuần tự.
+`pack_padded_sequence` giúp bỏ qua phần padding. Kích thước embedding và
+hidden state được so sánh trên validation; test chỉ dùng cho đánh giá
+cuối.
+
+Huấn luyện, đánh giá và dự đoán một tin nhắn:
+
+```powershell
+.\venv\Scripts\python.exe .\Long_Short_Term_Memory\train_long_short_term_memory.py
+.\venv\Scripts\python.exe .\Long_Short_Term_Memory\train_long_short_term_memory.py --text "Tin nhắn cần kiểm tra"
+```
+
+Có thể đổi thiết bị bằng `--device auto|cpu|cuda` và số epoch tối đa bằng
+`--epochs`. Model, vocabulary, cấu hình và báo cáo được lưu trong
+`Long_Short_Term_Memory/output/`. Nhãn `0` là Ham, `1` là Spam/Scam.
+
+### 6.7 Bidirectional LSTM (BiLSTM)
+
+BiLSTM dùng cùng quy trình chuẩn hóa, token hóa, vocabulary, các split và
+vòng lặp huấn luyện như LSTM ở mục 6.6; khác biệt là tầng LSTM đọc chuỗi
+theo cả chiều thuận và chiều ngược rồi kết hợp hai trạng thái cuối. Nhờ
+vậy có thể so sánh hai kiến trúc trên cùng dữ liệu và quy tắc đánh giá.
+
+Huấn luyện, đánh giá và dự đoán một tin nhắn:
+
+```powershell
+.\venv\Scripts\python.exe .\Bidirectional_Long_Short_Term_Memory\train_BiLSTM.py
+.\venv\Scripts\python.exe .\Bidirectional_Long_Short_Term_Memory\train_BiLSTM.py --text "Tin nhắn cần kiểm tra"
+```
+
+Có thể đổi thiết bị bằng `--device auto|cpu|cuda` và số epoch tối đa bằng
+`--epochs`. Model, vocabulary, cấu hình và báo cáo được lưu trong
+`Bidirectional_Long_Short_Term_Memory/output/`.
 
 ## 7. Nguyên tắc sử dụng Train, Validation và Test
 
@@ -517,6 +652,112 @@ Accuracy. Nên theo dõi thêm:
 
 Chỉ số nào là ưu tiên phụ thuộc mục tiêu vận hành: giảm bỏ sót tin nhắn
 lừa đảo hay giảm cảnh báo nhầm tin nhắn hợp lệ.
+
+Với MNB, script chọn cấu hình và ngưỡng theo accuracy trên validation
+cho các tin nhắn có cụm từ đủ căn cứ, đồng thời giữ precision Spam tối
+thiểu 90% nếu có ngưỡng đáp ứng. Phrase coverage được báo riêng; test chỉ
+dùng cho đánh giá cuối. Các mẫu đã xác nhận nhãn trong
+`Multinomial_Naive_Bayes/manual_training_examples.csv` chỉ được thêm vào
+tập train; script từ chối mẫu trùng với dữ liệu nguồn để tránh rò rỉ.
+
+## 8. Fine-tune PhoBERT-base cho Spam/Scam
+
+PhoBERT là mô hình bổ sung độc lập với MNB hiện tại. Script dùng
+`vinai/phobert-base-v2`, phân đoạn tiếng Việt bằng Underthesea, rồi
+fine-tune bộ phân loại nhị phân trên các tin nhắn thuộc split `train`.
+Split `validation` được dùng để chọn checkpoint và ngưỡng Spam; split
+`test` chỉ được dùng cho đánh giá cuối.
+
+Cài các thư viện cần thiết và chạy từ thư mục gốc dự án:
+
+```powershell
+.\venv\Scripts\python.exe -m pip install -r .\Phobert\requirements_phobert.txt
+.\venv\Scripts\python.exe .\Phobert\train_phobert.py
+```
+
+Mặc định script chạy tối đa 6 epoch, batch size 16, độ dài tối đa 160
+token và tự chọn CUDA nếu có. Để tăng tốc và giảm bộ nhớ, mặc định chỉ
+fine-tune 4 tầng encoder cuối cùng; có thể đổi bằng
+`--trainable-encoder-layers` (đặt bằng tổng số tầng để fine-tune toàn bộ
+encoder). Cấu hình fine-tune một phần có thể ảnh hưởng đến chất lượng,
+nên cần xem kết quả validation. Khi dùng CUDA, script bật AMP.
+Máy chỉ có CPU vẫn chạy được nhưng sẽ chậm hơn.
+Có thể điều chỉnh các tham số bằng `--epochs`, `--batch-size`,
+`--max-length`, `--trainable-encoder-layers`, `--learning-rate`,
+`--gradient-accumulation-steps`,
+`--label-smoothing`, `--warmup-ratio`, `--mixed-precision` và `--device`.
+
+### PhoBERT-base kết hợp MLP
+
+Để thay đầu phân loại mặc định bằng một mạng MLP trên biểu diễn ngữ cảnh
+CLS (hoặc mean pooling), chạy script sau từ thư mục gốc:
+
+```powershell
+.\venv\Scripts\python.exe -m Phobert_MLP.train_phobert_with_mlp
+```
+
+Mặc định MLP gồm hai tuyến tính với kích thước ẩn 384, GELU và dropout
+0.3. Có thể thay đổi bằng `--mlp-hidden-size`, `--dropout` và
+`--pooling cls|mean`. Script dùng cùng dữ liệu, split train/validation/test
+và quy tắc chọn ngưỡng với cấu hình PhoBERT tiêu chuẩn để hỗ trợ so sánh
+công bằng. Kết quả huấn luyện được lưu tại `output/phobert_mlp/`.
+Model `vinai/phobert-base-v2` yêu cầu quyền truy cập Hugging Face khi
+tải lần đầu; trước khi huấn luyện, đăng nhập bằng `hf auth login` với tài
+khoản đã được cấp quyền. Script lưu cấu hình kiến trúc cùng checkpoint,
+nên predictor dùng trọng số đã lưu thay vì tải lại model gốc.
+Để thử một tin nhắn hoặc dự đoán hàng loạt bằng CSV sau khi train:
+
+```powershell
+.\venv\Scripts\python.exe -m Phobert_MLP.perdict_train_phobert_with_mlp --text "Tin nhắn cần kiểm tra"
+.\venv\Scripts\python.exe -m Phobert_MLP.perdict_train_phobert_with_mlp --input-csv ".\input.csv" --output-csv ".\output\mlp_predictions.csv"
+```
+
+CSV đầu vào cần có cột `message` hoặc `text_clean`. Có thể chọn thư mục
+model khác bằng `--model-dir` và thiết bị bằng `--device auto|cpu|cuda`.
+
+Checkpoint, tokenizer, cấu hình ngưỡng, lịch sử huấn luyện và báo cáo
+được lưu trong
+`Phobert/output/phobert_spam_scam/`. Thư mục này đã
+được thêm vào `.gitignore` để tránh đưa trọng số lớn vào Git. Trong giao
+diện web, menu **Chọn mô hình kiểm tra** cho phép chọn MNB • TF-IDF,
+Logistic Regression • TF-IDF, Multilayer Perceptron • TF-IDF, CNN 1D •
+Token + Embedding, LSTM • Token + Embedding, BiLSTM • Token + Embedding,
+Linear SVM • TF-IDF, Random Forest • mBERT, PhoBERT-base hoặc
+PhoBERT-base + MLP. Hãy huấn luyện Logistic Regression ở mục 6.1,
+Linear SVM ở mục 6.2, Random Forest ở mục 6.3, MLP TF-IDF ở mục 6.4,
+CNN 1D ở mục 6.5, LSTM ở mục 6.6, BiLSTM ở mục 6.7 và PhoBERT MLP
+trước khi chọn chúng; ứng dụng nạp mỗi mô hình khi được chọn lần đầu.
+Riêng Random Forest sẽ tự nạp lại khi file mô hình hoặc cấu hình được
+cập nhật. Cần khởi động lại ứng dụng một lần để áp dụng cơ chế này.
+
+Chạy giao diện từ thư mục gốc dự án:
+
+```powershell
+.\venv\Scripts\python.exe .\app.py
+```
+
+Dự đoán bằng dòng lệnh tương tự script MNB:
+
+```powershell
+.\venv\Scripts\python.exe .\Phobert\predict_phobert.py --text "Tai khoan se bi khoa, vui long truy cap link..."
+.\venv\Scripts\python.exe .\Phobert\predict_phobert.py
+.\venv\Scripts\python.exe .\Phobert\predict_phobert.py --input-csv "duong-dan\test.csv" --output-csv ".\Phobert\output\phobert_manual_test_results.csv"
+.\venv\Scripts\python.exe .\Multinomial_Naive_Bayes\tests\test_phobert_messages.py
+```
+
+CSV nhập cho chế độ `--input-csv` cần có cột `message` hoặc `text_clean`.
+Script ưu tiên Underthesea; Python 3.15 dùng PyVi làm bộ tách từ dự phòng.
+Để thử mô hình mới mà không ghi đè model hiện tại, chạy:
+
+```powershell
+.\venv\Scripts\python.exe -m pip install -r .\Phobert\requirements_phobert.txt
+.\venv\Scripts\python.exe .\Phobert\train_phobert.py --output-dir .\Phobert\output\phobert_spam_scam_segmented
+.\venv\Scripts\python.exe .\Phobert\predict_phobert.py --model-dir .\Phobert\output\phobert_spam_scam_segmented --text "Tin nhắn cần kiểm tra"
+```
+
+Predictor đọc bộ tách từ từ `model_config.json` để dùng đúng cùng cách
+tiền xử lý với lúc huấn luyện. So sánh candidate trên validation trước
+khi thay model đang dùng.
 
 ## 8. Lưu ý kỹ thuật và giới hạn hiện tại
 

@@ -1,0 +1,18 @@
+{
+  "model": "LinearSVC",
+  "vectorizer": "word TF-IDF",
+  "feature_mode": "word",
+  "C": 8.0,
+  "class_weight": null,
+  "decision_threshold": -0.027029898306506484,
+  "positive_label": 1,
+  "word_ngram_range": [
+    1,
+    2
+  ],
+  "word_max_features": 30000,
+  "character_ngram_range": null,
+  "character_max_features": null,
+  "text_column": "text_clean",
+  "selection_metric": "validation F1 for Spam/Scam using an OOF threshold"
+}

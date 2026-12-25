@@ -1,0 +1,15 @@
+{
+    "baseline_threshold": 0.28893932293780406,
+    "best_threshold": 0.28,
+    "minimum_spam_precision": 0.9,
+    "validation_precision_spam": 0.9025974025974026,
+    "validation_recall_spam": 0.8742138364779874,
+    "validation_f1_spam": 0.8881789137380192,
+    "validation_accuracy": 0.9414715719063546,
+    "validation_confusion_matrix": {
+        "TN": 424,
+        "FP": 15,
+        "FN": 20,
+        "TP": 139
+    }
+}

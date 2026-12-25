@@ -1,0 +1,18 @@
+{
+  "accuracy": 0.986644407345576,
+  "precision_spam": 0.975,
+  "recall_spam": 0.975,
+  "f1_spam": 0.975,
+  "roc_auc": 0.9986759681093393,
+  "average_precision": 0.9968208092110243,
+  "selected_C": 8.0,
+  "feature_mode": "word",
+  "class_weight": null,
+  "decision_threshold": -0.027029898306506484,
+  "validation_f1_spam": 0.96,
+  "train_oof_f1_spam": 0.94679186228482,
+  "train_count": 1794,
+  "validation_count": 598,
+  "test_count": 599,
+  "vocabulary_size": 29839
+}

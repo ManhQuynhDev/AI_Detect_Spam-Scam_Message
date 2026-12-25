@@ -1,0 +1,11 @@
+﻿message_id,category,message,predicted_label,prediction,spam_probability,threshold,actual_label,is_correct,actual_name,error_type
+TEST_001,OTP,Ma OTP xac thuc giao dich cua ban la 123456. Vui long khong chia se ma nay cho bat ky ai.,0,HAM,3e-05,0.288939,0,1,HAM,CORRECT
+TEST_002,Banking,Tai khoan cua ban vua nhan duoc 500000 VND. Cam on ban da su dung dich vu.,0,HAM,0.003213,0.288939,0,1,HAM,CORRECT
+TEST_003,Fake Banking,Tai khoan cua ban se bi khoa. Truy cap http://example.com de xac minh thong tin ngay.,0,HAM,0.209114,0.288939,1,0,SPAM/SCAM,FALSE_NEGATIVE
+TEST_004,Account Lock,Tai khoan cua ban co dau hieu bat thuong. Vui long dang nhap vao duong link ben duoi de tranh bi khoa.,1,SPAM/SCAM,0.775892,0.288939,1,1,SPAM/SCAM,CORRECT
+TEST_005,Prize Scam,Chuc mung ban da trung thuong 500000000 VND. Hay nop phi nhan qua ngay hom nay.,1,SPAM/SCAM,0.685798,0.288939,1,1,SPAM/SCAM,CORRECT
+TEST_006,Suspicious URL,Nhan qua tang mien phi. Bam vao lien ket http://example.com va nhap thong tin ca nhan de nhan qua.,0,HAM,0.075709,0.288939,1,0,SPAM/SCAM,FALSE_NEGATIVE
+TEST_007,Advertisement,Khuyen mai lon! Giam gia 50% cho tat ca san pham trong hom nay. Lien he de duoc tu van.,0,HAM,0.016646,0.288939,0,1,HAM,CORRECT
+TEST_008,Delivery,Don hang cua ban da duoc giao thanh cong. Cam on ban da mua sam.,0,HAM,0.044277,0.288939,0,1,HAM,CORRECT
+TEST_009,Impersonation,Chung toi la co quan chuc nang. Ban can cung cap mat khau va ma OTP de xac minh danh tinh.,0,HAM,0.166549,0.288939,1,0,SPAM/SCAM,FALSE_NEGATIVE
+TEST_010,Personal,Chieu nay ban co ranh khong? Chung minh di ca phe nhe.,0,HAM,0.092127,0.288939,0,1,HAM,CORRECT

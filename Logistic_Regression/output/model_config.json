@@ -1,0 +1,14 @@
+{
+  "model": "LogisticRegression",
+  "C": 2.0,
+  "class_weight": null,
+  "threshold": 0.3913727447478385,
+  "positive_label": 1,
+  "max_features": 30000,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "text_column": "text_clean",
+  "selection_metric": "validation Spam/Scam F1 using a train OOF threshold; manual examples are added to train only"
+}

@@ -1,0 +1,21 @@
+{
+    "model": "MultinomialNB",
+    "alpha": 0.05,
+    "threshold": 0.23851560874394132,
+    "positive_label": 1,
+    "min_spam_precision": 0.9,
+    "max_features": 30000,
+    "analyzer": "word",
+    "ngram_range": [
+        1,
+        2
+    ],
+    "text_column": "text_clean",
+    "selection_metric": "validation accuracy on messages with phrase evidence, subject to minimum Spam precision; 3-fold CV breaks ties",
+    "manual_training_example_count": 20,
+    "minimum_evidence_ngram_size": 2,
+    "validation_accuracy": 0.9774305555555556,
+    "cv_accuracy_mean": 0.9410167296079397,
+    "cv_f1_spam_mean": 0.9027995750904556,
+    "validation_f1_spam": 0.9543859649122807
+}

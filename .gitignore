@@ -3,6 +3,10 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+venv_*/
+venv-*/
+/.vscode/
+.pytest_cache/
 
 # Environment
 .env
@@ -10,3 +14,12 @@ venv/
 # Model outputs
 output/*.npz
 output/*.npy
+Phobert/output/
+
+output/
+Multinomial_Naive_Bayes/output/ffmpeg/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.exe

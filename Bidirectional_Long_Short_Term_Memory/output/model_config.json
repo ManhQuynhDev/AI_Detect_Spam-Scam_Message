@@ -1,0 +1,15 @@
+{
+  "model": "BidirectionalTextLSTM",
+  "architecture": {
+    "embedding_dim": 128,
+    "hidden_size": 64,
+    "dropout": 0.3,
+    "bidirectional": true
+  },
+  "max_length": 99,
+  "decision_threshold": 0.7354545593261719,
+  "positive_label": 1,
+  "vocabulary_size": 4066,
+  "tokenization": "same tokenization and normalization as unidirectional LSTM; vocabulary learned from train and validation only",
+  "selection_metric": "validation Spam/Scam F1; final threshold selected from 3-fold out-of-fold train+validation probabilities"
+}

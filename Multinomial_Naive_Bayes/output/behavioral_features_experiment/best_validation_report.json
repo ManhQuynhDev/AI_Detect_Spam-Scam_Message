@@ -1,0 +1,67 @@
+{
+  "experiment": "Experiment D - TF-IDF + Behavioral Features",
+  "selected_alpha": 0.1,
+  "selected_threshold": 0.35252383385374764,
+  "minimum_spam_precision": 0.9,
+  "validation_metrics": {
+    "accuracy": 0.9381270903010034,
+    "spam_precision": 0.9013157894736842,
+    "spam_recall": 0.8616352201257862,
+    "spam_f1": 0.8810289389067524,
+    "roc_auc": 0.9820418045586738,
+    "average_precision": 0.9554476512988154,
+    "TN": 424,
+    "FP": 15,
+    "FN": 22,
+    "TP": 137
+  },
+  "threshold_selection": {
+    "threshold": 0.35252383385374764,
+    "precision": 0.9013157894736842,
+    "recall": 0.8616352201257862,
+    "f1": 0.8810289389067524,
+    "constraint_met": true
+  },
+  "feature_names": [
+    "has_url",
+    "has_short_link",
+    "has_email",
+    "has_phone_like",
+    "has_otp",
+    "has_account",
+    "has_bank",
+    "has_money",
+    "has_payment",
+    "has_reward",
+    "has_prize",
+    "has_registration",
+    "has_activation",
+    "has_urgency",
+    "has_threat",
+    "has_authority",
+    "has_login",
+    "has_personal_info_request",
+    "has_call_to_action",
+    "has_app_or_web",
+    "has_gambling_terms",
+    "has_adult_terms",
+    "has_multiple_exclamation",
+    "has_multiple_question",
+    "has_currency_symbol",
+    "has_numeric_code"
+  ],
+  "behavior_weight": 1.0,
+  "tfidf_config": {
+    "max_features": 30000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "lowercase": true,
+    "sublinear_tf": true,
+    "min_df": 1,
+    "max_df": 1.0
+  },
+  "validation_only": true,
+  "test_used": false
+}

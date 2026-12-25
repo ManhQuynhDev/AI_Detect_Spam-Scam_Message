@@ -1,0 +1,7 @@
+# Tự động chuẩn hóa file văn bản về LF
+* text=auto eol=lf
+
+# Giữ định dạng LF cho file CSV và file vocab/tokenizer (tốt cho các dự án NLP / PhoBERT)
+*.csv text eol=lf
+*.txt text eol=lf
+output/phobert_mlp/bpe.codes text eol=lf

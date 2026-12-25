@@ -1,0 +1,50 @@
+{
+  "threshold": 0.5756532549858093,
+  "accuracy": 0.9849749582637729,
+  "balanced_accuracy": 0.9798191913439636,
+  "matthews_correlation": 0.9615568391733879,
+  "precision_spam": 0.9748427672955975,
+  "recall_spam": 0.96875,
+  "f1_spam": 0.9717868338557993,
+  "roc_auc": 0.9983342824601367,
+  "average_precision": 0.995977956521351,
+  "confusion_matrix": [
+    [
+      435,
+      4
+    ],
+    [
+      5,
+      155
+    ]
+  ],
+  "classification_report": {
+    "HAM": {
+      "precision": 0.9886363636363636,
+      "recall": 0.9908883826879271,
+      "f1-score": 0.9897610921501706,
+      "support": 439.0
+    },
+    "SPAM": {
+      "precision": 0.9748427672955975,
+      "recall": 0.96875,
+      "f1-score": 0.9717868338557993,
+      "support": 160.0
+    },
+    "accuracy": 0.9849749582637729,
+    "macro avg": {
+      "precision": 0.9817395654659806,
+      "recall": 0.9798191913439636,
+      "f1-score": 0.980773963002985,
+      "support": 599.0
+    },
+    "weighted avg": {
+      "precision": 0.9849519305570271,
+      "recall": 0.9849749582637729,
+      "f1-score": 0.9849599547092702,
+      "support": 599.0
+    }
+  },
+  "test_loss": 0.22879319970118184,
+  "best_epoch": 5
+}

@@ -1,0 +1,38 @@
+﻿message_id,date,text,label_data,text_raw,text_clean,processing_status,label_split,split,label,spam_probability,threshold,distance_to_threshold,predicted_label,error_type
+COM_1063,10/7/2026,"𝚔𝚢𝚑𝚐𝚜𝚕𝚟𝚊𝚘ㅤ𝚐𝚊𝚖𝚎{𝚂𝚣𝙷𝚈𝚐𝙶𝙳𝚌𝙳)ㅤ𝚌𝚘ㅤ𝚕𝚘𝚌: 𝚟1𝚖8.𝚌𝚘𝚖 ""ㅤ𝚙𝚑𝚊𝚝ㅤ𝚝𝚊𝚒ㅤ𝚋𝚟𝚚𝚙𝚕𝚓",1,"𝚔𝚢𝚑𝚐𝚜𝚕𝚟𝚊𝚘ㅤ𝚐𝚊𝚖𝚎{𝚂𝚣𝙷𝚈𝚐𝙶𝙳𝚌𝙳)ㅤ𝚌𝚘ㅤ𝚕𝚘𝚌: 𝚟1𝚖8.𝚌𝚘𝚖 ""ㅤ𝚙𝚑𝚊𝚝ㅤ𝚝𝚊𝚒ㅤ𝚋𝚟𝚚𝚙𝚕𝚓","𝚔𝚢𝚑𝚐𝚜𝚕𝚟𝚊𝚘ㅤ𝚐𝚊𝚖𝚎{𝚂𝚣𝙷𝚈𝚐𝙶𝙳𝚌𝙳)ㅤ𝚌𝚘ㅤ𝚕𝚘𝚌: 𝚟1𝚖8.𝚌𝚘𝚖 ""ㅤ𝚙𝚑𝚊𝚝ㅤ𝚝𝚊𝚒ㅤ𝚋𝚟𝚚𝚙𝚕𝚓",SUCCESS,1,test,1,0.2670011148272017,0.28893932293780406,0.021938208110602375,0,FALSE_NEGATIVE
+COM_1195,12/7/2026,"Cbr$eWyPXefyl.kjew.bid)TF,Dk_{ccmffywuxojs}""Tk-Gui,Den~8~8:Nghin~",1,"Cbr$eWyPXefyl.kjew.bid)TF,Dk_{ccmffywuxojs}""Tk-Gui,Den~8~8:Nghin~","Cbr$eWyPXefyl.kjew.bid)TF,Dk_{ccmffywuxojs}""Tk-Gui,Den~8~8:Nghin~",SUCCESS,1,test,1,0.2531673682912921,0.28893932293780406,0.03577195464651195,0,FALSE_NEGATIVE
+COM_1731,22/07/2026,"[GaiGoi_CaoCap] Khai truong sanh sgbb, gai goi sinh vien cao cap khu vuc Tp.HCM/Ha Noi, giam gia 50% cho khach hang moi choi lan dau. Xem album anh k che: http://sexphotoss490.000webhostapp.com",1,"[GaiGoi_CaoCap] Khai truong sanh sgbb, gai goi sinh vien cao cap khu vuc Tp.HCM/Ha Noi, giam gia 50% cho khach hang moi choi lan dau. Xem album anh k che: http://sexphotoss490.000webhostapp.com","[GaiGoi_CaoCap] Khai truong sanh sgbb, gai goi sinh vien cao cap khu vuc Tp.HCM/Ha Noi, giam gia 50% cho khach hang moi choi lan dau. Xem album anh k che: http://sexphotoss490.000webhostapp.com",SUCCESS,1,test,1,0.233925393126492,0.28893932293780406,0.05501392981131206,0,FALSE_NEGATIVE
+COM_2010,24/07/2026,FLY88 trai nghiem moi: Dang ky nhan [MONEY]. Tai app nhan [MONEY]. X2 nap dau trai nghiem. Diem danh moi ngay nhan [MONEY]. Dang ky: https://fly88.health,1,FLY88 trai nghiem moi: Dang ky nhan [MONEY]. Tai app nhan [MONEY]. X2 nap dau trai nghiem. Diem danh moi ngay nhan [MONEY]. Dang ky: https://fly88.health,FLY88 trai nghiem moi: Dang ky nhan [MONEY]. Tai app nhan [MONEY]. X2 nap dau trai nghiem. Diem danh moi ngay nhan [MONEY]. Dang ky: https://fly88.health,SUCCESS,1,test,1,0.2336175919010842,0.28893932293780406,0.05532173103671986,0,FALSE_NEGATIVE
+COM_258,23/06/2026,"TDTC chuc ban suc khoe doi dao, cong viec thuan loi, tai loc vien man. Thang 12 61un873tldd4 .",1,"TDTC chuc ban suc khoe doi dao, cong viec thuan loi, tai loc vien man. Thang 12 61un873tldd4 .","TDTC chuc ban suc khoe doi dao, cong viec thuan loi, tai loc vien man. Thang 12 61un873tldd4 .",SUCCESS,1,test,1,0.15827987194801824,0.28893932293780406,0.13065945098978582,0,FALSE_NEGATIVE
+COM_2062,25/07/2026,Soi Dong Cung WorldCup [NUMBER]. Tai App Va Dang Ki Tang Mien Phi [MONEY]: https://v8abwc.com/0xe,1,Soi Dong Cung WorldCup [NUMBER]. Tai App Va Dang Ki Tang Mien Phi [MONEY]: https://v8abwc.com/0xe,Soi Dong Cung WorldCup [NUMBER]. Tai App Va Dang Ki Tang Mien Phi [MONEY]: https://v8abwc.com/0xe,SUCCESS,1,test,1,0.12796825625870883,0.28893932293780406,0.16097106667909522,0,FALSE_NEGATIVE
+COM_1555,22/07/2026,[Sacom6ank] Thong bao: Ho so duyet han muc the tin dung len den [MONEY] cua ban da hoan tat. Nhan the va kich hoat mien phi tai: http://sacombank.dangky-the.cc,1,[Sacom6ank] Thong bao: Ho so duyet han muc the tin dung len den [MONEY] cua ban da hoan tat. Nhan the va kich hoat mien phi tai: http://sacombank.dangky-the.cc,[Sacom6ank] Thong bao: Ho so duyet han muc the tin dung len den [MONEY] cua ban da hoan tat. Nhan the va kich hoat mien phi tai: http://sacombank.dangky-the.cc,SUCCESS,1,test,1,0.09794070926721077,0.28893932293780406,0.1909986136705933,0,FALSE_NEGATIVE
+COM_820,5/7/2026,"Chao Nam Moi [NUMBER] !
+
+Tang Lop Hoc 2 Ngay,
+Hoc Qua Zoom
+
+""DONG TIEN HANH PHUC""
+
+Vao nhom Zalo
+https://zalo.me/g/wsqcpu908
+
+Hoc Mien Phi
+Tang Them Qua Gia Tri",1,"Chao Nam Moi [NUMBER] !
+
+Tang Lop Hoc 2 Ngay,
+Hoc Qua Zoom
+
+""DONG TIEN HANH PHUC""
+
+Vao nhom Zalo
+https://zalo.me/g/wsqcpu908
+
+Hoc Mien Phi
+Tang Them Qua Gia Tri","Chao Nam Moi [NUMBER] ! Tang Lop Hoc 2 Ngay, Hoc Qua Zoom ""DONG TIEN HANH PHUC"" Vao nhom Zalo https://zalo.me/g/wsqcpu908 Hoc Mien Phi Tang Them Qua Gia Tri",SUCCESS,1,test,1,0.07150474454732055,0.28893932293780406,0.21743457839048352,0,FALSE_NEGATIVE
+COM_1504,22/07/2026,VIB thong bao: Han muc the tin dung cua ban da duoc duyet tang len [MONEY]. Nhan kich hoat han muc moi tai day: http://xd8qe5.cc,1,VIB thong bao: Han muc the tin dung cua ban da duoc duyet tang len [MONEY]. Nhan kich hoat han muc moi tai day: http://xd8qe5.cc,VIB thong bao: Han muc the tin dung cua ban da duoc duyet tang len [MONEY]. Nhan kich hoat han muc moi tai day: http://xd8qe5.cc,SUCCESS,1,test,1,0.06664428035074556,0.28893932293780406,0.2222950425870585,0,FALSE_NEGATIVE
+COM_2047,25/07/2026,Qua cong tac dieu tra tim kiem tai dia phuong chung toi da co du dieu kien va co so de nho Cong An vao cuoc ho tro dieu tra trong qua trinh lien he Ong/Ba [NAME] [DATE] va nguoi than lien tuc/tat nguon khoa may tron tranh nghia vu thanh toan. Yeu cau Ong/Ba cung nhung nguoi lien quan khong roi khoi dia phuong BEN TRE trong vong [TIME] (tinh tu khi nhan duoc thong bao) de lam viec truc tiep voi dai dien TO CHUC TIN DUNG ve viec cham dut va boi thuong cho ben NH. Tran trong!.,1,Qua cong tac dieu tra tim kiem tai dia phuong chung toi da co du dieu kien va co so de nho Cong An vao cuoc ho tro dieu tra trong qua trinh lien he Ong/Ba [NAME] [DATE] va nguoi than lien tuc/tat nguon khoa may tron tranh nghia vu thanh toan. Yeu cau Ong/Ba cung nhung nguoi lien quan khong roi khoi dia phuong BEN TRE trong vong [TIME] (tinh tu khi nhan duoc thong bao) de lam viec truc tiep voi dai dien TO CHUC TIN DUNG ve viec cham dut va boi thuong cho ben NH. Tran trong!.,Qua cong tac dieu tra tim kiem tai dia phuong chung toi da co du dieu kien va co so de nho Cong An vao cuoc ho tro dieu tra trong qua trinh lien he Ong/Ba [NAME] [DATE] va nguoi than lien tuc/tat nguon khoa may tron tranh nghia vu thanh toan. Yeu cau Ong/Ba cung nhung nguoi lien quan khong roi khoi dia phuong BEN TRE trong vong [TIME] (tinh tu khi nhan duoc thong bao) de lam viec truc tiep voi dai dien TO CHUC TIN DUNG ve viec cham dut va boi thuong cho ben NH. Tran trong!.,SUCCESS,1,test,1,0.054356303337250875,0.28893932293780406,0.23458301960055317,0,FALSE_NEGATIVE
+TE_048,28/05/2026,VNPT: Quy khach co 6.[POINT] thuong sap het han hom nay. Hay doi diem tai vnptdiem.com truoc khi diem het han.,1,VNPT: Quy khach co 6.[POINT] thuong sap het han hom nay. Hay doi diem tai vnptdiem.com truoc khi diem het han.,VNPT: Quy khach co 6.[POINT] thuong sap het han hom nay. Hay doi diem tai vnptdiem.com truoc khi diem het han.,SUCCESS,1,test,1,0.02527419086284882,0.28893932293780406,0.26366513207495523,0,FALSE_NEGATIVE
+COM_1468,21/07/2026,"[NAME] wYjN BAn CHi can TIm hiEU ibit.ly/bVGgB THEO TOi VA CHaC CHaN nHaN nUA TRIeu
+zZcY",1,"[NAME] wYjN BAn CHi can TIm hiEU ibit.ly/bVGgB THEO TOi VA CHaC CHaN nHaN nUA TRIeu
+zZcY",[NAME] wYjN BAn CHi can TIm hiEU ibit.ly/bVGgB THEO TOi VA CHaC CHaN nHaN nUA TRIeu zZcY,SUCCESS,1,test,1,0.010071709508894643,0.28893932293780406,0.2788676134289094,0,FALSE_NEGATIVE
+COM_1752,24/07/2026,Lich tam ngung cap dien: Ma khach hang [NUMBER] hien dang no tien dien 2 thang. Lich cat dien se duoc thi hanh vao luc 16h00 chieu nay. Moi thac mac khieu nai ve hoa don vui long goi ngay can bo quan ly: [NUMBER],1,Lich tam ngung cap dien: Ma khach hang [NUMBER] hien dang no tien dien 2 thang. Lich cat dien se duoc thi hanh vao luc 16h00 chieu nay. Moi thac mac khieu nai ve hoa don vui long goi ngay can bo quan ly: [NUMBER],Lich tam ngung cap dien: Ma khach hang [NUMBER] hien dang no tien dien 2 thang. Lich cat dien se duoc thi hanh vao luc 16h00 chieu nay. Moi thac mac khieu nai ve hoa don vui long goi ngay can bo quan ly: [NUMBER],SUCCESS,1,test,1,0.008885208223856621,0.28893932293780406,0.2800541147139474,0,FALSE_NEGATIVE

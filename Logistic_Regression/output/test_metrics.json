@@ -1,0 +1,19 @@
+{
+  "accuracy": 0.9799666110183639,
+  "precision_spam": 0.9457831325301205,
+  "recall_spam": 0.98125,
+  "f1_spam": 0.9631901840490797,
+  "roc_auc": 0.9979641230068338,
+  "average_precision": 0.9955120391441019,
+  "selected_C": 2.0,
+  "class_weight": null,
+  "threshold": 0.3913727447478385,
+  "validation_f1_spam": 0.9486404833836858,
+  "train_validation_oof_f1_spam": 0.9385898407884761,
+  "train_count": 1810,
+  "source_train_count": 1794,
+  "manual_training_example_count": 16,
+  "validation_count": 598,
+  "test_count": 599,
+  "vocabulary_size": 29983
+}

@@ -1,0 +1,21 @@
+{
+    "accuracy": 0.9741824440619621,
+    "precision_spam": 0.9150326797385621,
+    "recall_spam": 0.9859154929577465,
+    "f1_spam": 0.9491525423728814,
+    "roc_auc": 0.9970244874715263,
+    "average_precision": 0.9917257683612081,
+    "alpha": 0.05,
+    "threshold": 0.23851560874394132,
+    "analyzer": "word",
+    "ngram_range": [
+        1,
+        2
+    ],
+    "cv_accuracy_mean": 0.9410167296079397,
+    "cv_f1_spam_mean": 0.9027995750904556,
+    "validation_accuracy": 0.9774305555555556,
+    "validation_f1_spam": 0.9543859649122807,
+    "validation_phrase_coverage": 0.9632107023411371,
+    "test_phrase_coverage": 0.9699499165275459
+}
