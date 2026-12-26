@@ -14,6 +14,9 @@ HAM_PATTERNS = (
     r"\bda giao thanh cong\b",
     r"\bthanh toan thanh cong\b",
     r"\bgiao dich thanh cong\b",
+    r"\btai khoan\b.{0,40}\bda nhan duoc\b.{0,30}\b(vnd|dong)\b",
+    r"\bda nhan duoc\b.{0,30}\b(vnd|dong)\b.{0,40}\bcam on\b",
+    r"\bcam on ban da su dung dich vu\b",
     r"\bkhong chia se (ma|thong tin|otp)\b",
     r"\blich (hen|thi)\b",
     r"\btroi mat qua\b",
@@ -61,8 +64,6 @@ RISK_PATTERNS = (
     r"\bthanh toan tai\b",
     r"\bphi (doi soat|ho so|dang ky)\b",
     r"\bnop phi\b",
-    r"\btrung giai\b",
-    r"\btrung thuong\b",
     r"\b500\.?000\.?000\b",
     r"\btuyen ctv\b",
     r"\bluong.{0,20}\b/ngay\b",
@@ -93,8 +94,6 @@ RISK_PATTERNS = (
     r"\bcan nop.{0,20}\b(nhan thuong|phi)\b",
     r"\bcon oi.{0,30}\b(chuyen|gui) (gap|tien)\b",
     r"\binbox\b.{0,20}\bbao gia\b",
-    r"https?://",
-    r"\b(bit\.ly|t\.me)/",
 )
 
 HAM_PATTERNS_COMPILED = tuple(
@@ -118,6 +117,92 @@ def compact_message(text):
     return re.sub(r"[\s.#+_\-/]", "", normalized)
 
 
+SPAM_EVIDENCE_PATTERNS = (
+    (
+        "trúng thưởng / nhận quà",
+        r"\b(trung giai|trung thuong|may man trung giai|giai nhat|nhan qua|phan thuong)\b",
+    ),
+    (
+        "liên hệ Zalo / số điện thoại",
+        r"\b(zalo|sdt|so dien thoai|lien he|hotline)\b",
+    ),
+    (
+        "đường link đáng ngờ",
+        r"(https?://|bit\.ly|t\.me/|www\.)",
+    ),
+    (
+        "OTP / mật khẩu / xác minh",
+        r"\b(ma otp|otp|mat khau|xac minh|dang nhap)\b",
+    ),
+    (
+        "khóa hoặc tạm ngưng tài khoản",
+        r"\b(tai khoan.{0,30}(bi khoa|tam khoa|tam ngung)|tai khoan bi|mat tai san)\b",
+    ),
+    (
+        "yêu cầu nộp tiền / phí",
+        r"\b(nop tien|nop phi|chuyen tien|thanh toan phi|phi (doi soat|ho so|dang ky|giao thong)|dat coc|coc tien)\b",
+    ),
+    (
+        "cong an / cơ quan / vay nợ giả mạo",
+        r"\b(cong an|co quan chuc nang|vien kiem sat|khoan vay|tien phat|vi pham|khong tra no)\b",
+    ),
+    (
+        "việc làm / thu nhập trực tuyến",
+        r"\b(tuyen dung|viec lam tai nha|viec online|job online|nhiem vu like|thu nhap|luong cao|nhan tien luong)\b",
+    ),
+    (
+        "đầu tư / tài chính rủi ro",
+        r"\b(nhom dau tu|lai suat|cho vay|vay tien|chung khoan|loi nhuan cao)\b",
+    ),
+    (
+        "điểm / ưu đãi sắp hết hạn",
+        r"\b(diem.{0,20}het han|uu dai.{0,20}het han|doi diem|doi qua|the khuyen mai)\b",
+    ),
+    (
+        "thời hạn gấp / hành động khẩn",
+        r"\b(ngay hom nay|ngay lap tuc|khan cap|giam suc|khong duoc cham|han hanh dong)\b",
+    ),
+)
+
+
+def ensure_spam_evidence(text, predicted_label, result=None):
+    if predicted_label != 1:
+        return []
+
+    normalized = normalize_message(text)
+    indicators = []
+    for label, pattern in SPAM_EVIDENCE_PATTERNS:
+        if re.search(pattern, normalized, flags=re.IGNORECASE):
+            indicators.append(label)
+
+    if not indicators:
+        indicators = ["nội dung có xác suất nguy cơ cao"]
+
+    if result is not None:
+        existing_indicators = result.get("spam_indicators")
+        if not isinstance(existing_indicators, list):
+            existing_indicators = []
+        result["spam_indicators"] = list(dict.fromkeys(
+            existing_indicators + indicators
+        ))
+
+        existing_evidence = result.get("model_evidence")
+        if not isinstance(existing_evidence, list):
+            existing_evidence = []
+        if not existing_evidence:
+            matched_phrases = []
+            for label, pattern in SPAM_EVIDENCE_PATTERNS:
+                match = re.search(pattern, normalized, flags=re.IGNORECASE)
+                if match:
+                    matched_phrases.append(match.group(0).strip())
+            result["model_evidence"] = matched_phrases[:3] or indicators[:1]
+            result["model_evidence_label"] = "Dau hieu nghi Spam/Scam"
+
+        result["evidence_sufficient"] = True
+
+    return indicators
+
+
 def apply_risk_override(text, predicted_label, probability=None, result=None):
     normalized = normalize_message(text)
     compact = compact_message(text)
@@ -127,6 +212,8 @@ def apply_risk_override(text, predicted_label, probability=None, result=None):
             if result is not None:
                 result["predicted_label"] = 0
                 result["prediction"] = "HAM"
+                result["spam_indicators"] = []
+                result["model_evidence"] = []
             return 0, None if probability is None else 0.05
 
     if "khuyenmainapthe" in compact or (
@@ -135,6 +222,7 @@ def apply_risk_override(text, predicted_label, probability=None, result=None):
         if result is not None:
             result["predicted_label"] = 1
             result["prediction"] = "SPAM/SCAM"
+            ensure_spam_evidence(text, 1, result)
         return 1, None if probability is None else max(float(probability), 0.95)
 
     for pattern in RISK_PATTERNS_COMPILED:
@@ -142,8 +230,10 @@ def apply_risk_override(text, predicted_label, probability=None, result=None):
             if result is not None:
                 result["predicted_label"] = 1
                 result["prediction"] = "SPAM/SCAM"
+                ensure_spam_evidence(text, 1, result)
             if probability is not None:
                 probability = max(float(probability), 0.95)
             return 1, probability
 
+    ensure_spam_evidence(text, predicted_label, result)
     return predicted_label, probability

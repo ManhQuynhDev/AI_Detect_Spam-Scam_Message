@@ -73,6 +73,11 @@ TEST_CASES = [
         "id": "TEST_011",
         "category": "Everyday arrival update",
         "message": "Ok nha, tầm 15 phút nữa mình tới nơi, đợi xíu."
+    },
+    {
+        "id": "TEST_012",
+        "category": "Prize Scam",
+        "message": "Chuc mung so dien thoai cua quy khach da may man trung giai nhat chuong trinh tri an khach hang nam 2026 gom 01 xe may SH150i va 50 trieu dong tien mat. Vui long lien he Zalo 09xx.xxx.xxx de lam thu tuc nhan giai."
     }
 ]
 
@@ -104,6 +109,75 @@ class DailyConversationPredictionTests(unittest.TestCase):
                 )
                 self.assertEqual(result["prediction"], "HAM")
                 self.assertEqual(result["predicted_label"], 0)
+
+    def test_legitimate_money_received_message_is_ham(self):
+        message = (
+            "Tai khoan cua ban da nhan duoc 500000 VND. "
+            "Cam on ban da su dung dich vu."
+        )
+
+        result = predict_message(
+            message,
+            self.model,
+            self.vectorizer,
+            self.threshold,
+            self.positive_label,
+        )
+
+        self.assertEqual(result["prediction"], "HAM")
+        self.assertEqual(result["predicted_label"], 0)
+        self.assertEqual(result["spam_probability"], 0.05)
+
+    def test_prize_scam_message_has_explicit_spam_indicators(self):
+        message = (
+            "Chúc mừng số điện thoại của quý khách đã may mắn trúng giải "
+            "nhất chương trình tri ân khách hàng năm 2026 gồm 01 xe máy "
+            "SH150i và 50 triệu đồng tiền mặt. Vui lòng liên hệ Zalo "
+            "09xx.xxx.xxx để làm thủ tục nhận giải."
+        )
+
+        result = predict_message(
+            message,
+            self.model,
+            self.vectorizer,
+            self.threshold,
+            self.positive_label,
+        )
+
+        self.assertEqual(result["prediction"], "SPAM/SCAM")
+        self.assertEqual(result["predicted_label"], 1)
+        self.assertIn(
+            "thuong/phan thuong va uy don",
+            result["spam_indicators"],
+        )
+
+    def test_account_and_link_scam_messages_have_explicit_indicators(self):
+        messages = [
+            (
+                "Tai khoan cua ban se bi tam ngung dich vu. "
+                "Vui long vao link de kiem tra va kich hoat lai."
+            ),
+            (
+                "Xe ban co vi pham giao thong. "
+                "Thanh toan tien phat ngay de tranh xu ly."
+            ),
+            (
+                "Viec lam tai nha, lam online danh gia san pham "
+                "va nhan tien luong luon. Dang ky ngay."
+            ),
+        ]
+
+        for message in messages:
+            with self.subTest(message=message):
+                result = predict_message(
+                    message,
+                    self.model,
+                    self.vectorizer,
+                    self.threshold,
+                    self.positive_label,
+                )
+                self.assertEqual(result["prediction"], "SPAM/SCAM")
+                self.assertTrue(result["spam_indicators"])
 
 
 def main():

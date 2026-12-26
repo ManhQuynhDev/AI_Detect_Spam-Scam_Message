@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import (
+    ConfusionMatrixDisplay,
     accuracy_score,
     average_precision_score,
     classification_report,
@@ -15,10 +16,15 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
     roc_auc_score,
+    roc_curve,
 )
 from sklearn.model_selection import StratifiedKFold, cross_validate
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 from predict_mnb import has_phrase_evidence
 from text_normalization import normalize_vietnamese_text
@@ -52,6 +58,121 @@ def build_vectorizer(config):
         max_df=1.0,
         dtype=np.float32,
     )
+
+
+def save_evaluation_plots(
+    output_dir,
+    y_true,
+    probabilities,
+    predicted_labels,
+    cm,
+    accuracy,
+    precision,
+    recall,
+    f1,
+    roc_auc,
+    average_precision,
+):
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    fpr, tpr, _ = roc_curve(y_true, probabilities)
+    plt.figure(figsize=(7, 5))
+    plt.plot(fpr, tpr, label=f"MNB (AUC = {roc_auc:.4f})")
+    plt.plot([0, 1], [0, 1], linestyle="--", label="Ngau nhien")
+    plt.xlabel("False Positive Rate")
+    plt.ylabel("True Positive Rate")
+    plt.title("Duong cong ROC - Multinomial Naive Bayes")
+    plt.legend(loc="lower right")
+    plt.grid(alpha=0.25)
+    plt.tight_layout()
+    plt.savefig(output_dir / "mnb_roc_curve.png", dpi=180)
+    plt.close()
+
+    pr_precision, pr_recall, _ = precision_recall_curve(
+        y_true,
+        probabilities,
+        pos_label=POS_LABEL,
+    )
+    plt.figure(figsize=(7, 5))
+    plt.plot(pr_recall, pr_precision, label=f"MNB (AP = {average_precision:.4f})")
+    plt.xlabel("Recall")
+    plt.ylabel("Precision")
+    plt.title("Duong cong Precision-Recall - Multinomial Naive Bayes")
+    plt.legend(loc="lower left")
+    plt.grid(alpha=0.25)
+    plt.tight_layout()
+    plt.savefig(output_dir / "mnb_pr_curve.png", dpi=180)
+    plt.close()
+
+    fig, ax = plt.subplots(figsize=(6, 5))
+    ConfusionMatrixDisplay(
+        confusion_matrix=cm,
+        display_labels=["HAM", "SPAM/SCAM"],
+    ).plot(
+        cmap="Blues",
+        values_format="d",
+        ax=ax,
+    )
+    ax.set_title("Confusion Matrix - Multinomial Naive Bayes")
+    plt.tight_layout()
+    plt.savefig(output_dir / "mnb_confusion_matrix.png", dpi=180)
+    plt.close()
+
+    pd.DataFrame(
+        [
+            {"metric": "Accuracy", "value": accuracy},
+            {"metric": "Precision (Spam)", "value": precision},
+            {"metric": "Recall (Spam)", "value": recall},
+            {"metric": "F1-score (Spam)", "value": f1},
+            {"metric": "ROC-AUC", "value": roc_auc},
+            {"metric": "Average Precision (PR)", "value": average_precision},
+        ]
+    ).to_csv(
+        output_dir / "mnb_evaluation_metrics.csv",
+        index=False,
+        encoding="utf-8-sig",
+    )
+
+    metric_names = [
+        "Accuracy",
+        "Precision",
+        "Recall",
+        "F1-score",
+        "ROC-AUC",
+    ]
+    metric_values = [
+        accuracy,
+        precision,
+        recall,
+        f1,
+        roc_auc,
+    ]
+    colors = ["#4472C4", "#ED7D31", "#70AD47", "#A5A5A5", "#5B9BD5"]
+
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    bars = ax.bar(metric_names, metric_values, color=colors)
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("Gia tri")
+    ax.set_title(
+        "Bang ket qua danh gia - Multinomial Naive Bayes",
+        pad=24,
+    )
+    ax.grid(axis="y", alpha=0.25)
+
+    for bar, value in zip(bars, metric_values):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 0.025,
+            f"{value:.2%}",
+            ha="center",
+            va="bottom",
+            fontsize=10,
+            fontweight="bold",
+        )
+
+    plt.tight_layout()
+    plt.savefig(output_dir / "mnb_metrics_bar_chart.png", dpi=180)
+    plt.close()
 
 
 def phrase_f1_scorer(estimator, texts, labels):
@@ -545,6 +666,20 @@ def main():
     )
     print("\nConfusion Matrix:")
     print(cm)
+    tn, fp, fn, tp = cm.ravel()
+    save_evaluation_plots(
+        OUTPUT_DIR,
+        y_test,
+        test_spam_probabilities,
+        evaluated_predictions,
+        cm,
+        accuracy,
+        precision,
+        recall,
+        f1,
+        roc_auc,
+        average_precision,
+    )
     print("\nClassification Report:")
     print(
         classification_report(
@@ -602,6 +737,10 @@ def main():
         "f1_spam": float(f1),
         "roc_auc": float(roc_auc),
         "average_precision": float(average_precision),
+        "true_negative_ham": int(tn),
+        "false_positive_ham_as_spam": int(fp),
+        "false_negative_spam_as_ham": int(fn),
+        "true_positive_spam": int(tp),
         "alpha": float(best_alpha),
         "threshold": float(best_threshold),
         "analyzer": best_config["analyzer"],

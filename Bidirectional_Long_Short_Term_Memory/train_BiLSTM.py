@@ -8,18 +8,25 @@ import pandas as pd
 import torch
 from model_postprocessing import apply_risk_override
 from sklearn.metrics import (
+    ConfusionMatrixDisplay,
     accuracy_score,
     average_precision_score,
     classification_report,
     confusion_matrix,
     f1_score,
+    precision_recall_curve,
     precision_score,
     recall_score,
     roc_auc_score,
+    roc_curve,
 )
 from sklearn.model_selection import StratifiedKFold
 from torch import nn
 from torch.nn.utils.rnn import pack_padded_sequence
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -87,6 +94,107 @@ class BidirectionalTextLSTM(nn.Module):
             dim=1,
         )
         return self.classifier(self.dropout(bidirectional_state))
+
+
+def save_evaluation_outputs(
+    output_dir,
+    y_true,
+    probabilities,
+    predicted_labels,
+    cm,
+    metrics,
+):
+    output_dir.mkdir(parents=True, exist_ok=True)
+    accuracy = metrics["accuracy"]
+    precision = metrics["precision_spam"]
+    recall = metrics["recall_spam"]
+    f1 = metrics["f1_spam"]
+    roc_auc = metrics["roc_auc"]
+    average_precision = metrics["average_precision"]
+
+    pd.DataFrame(
+        [
+            {"metric": "Accuracy", "value": accuracy},
+            {"metric": "Precision (Spam)", "value": precision},
+            {"metric": "Recall (Spam)", "value": recall},
+            {"metric": "F1-score (Spam)", "value": f1},
+            {"metric": "ROC-AUC", "value": roc_auc},
+            {"metric": "Average Precision (PR)", "value": average_precision},
+        ]
+    ).to_csv(
+        output_dir / "bilstm_evaluation_metrics.csv",
+        index=False,
+        encoding="utf-8-sig",
+    )
+
+    metric_names = ["Accuracy", "Precision", "Recall", "F1-score", "ROC-AUC"]
+    metric_values = [accuracy, precision, recall, f1, roc_auc]
+    colors = ["#4472C4", "#ED7D31", "#70AD47", "#A5A5A5", "#5B9BD5"]
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    bars = ax.bar(metric_names, metric_values, color=colors)
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("Gia tri")
+    ax.set_title(
+        "Bang ket qua danh gia - Bidirectional LSTM",
+        pad=24,
+    )
+    ax.grid(axis="y", alpha=0.25)
+    for bar, value in zip(bars, metric_values):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 0.025,
+            f"{value:.2%}",
+            ha="center",
+            va="bottom",
+            fontsize=10,
+            fontweight="bold",
+        )
+    fig.tight_layout()
+    fig.savefig(output_dir / "bilstm_metrics_bar_chart.png", dpi=180)
+    plt.close(fig)
+
+    fpr, tpr, _ = roc_curve(y_true, probabilities)
+    fig, ax = plt.subplots(figsize=(7, 5))
+    ax.plot(fpr, tpr, label=f"BiLSTM (AUC = {roc_auc:.4f})")
+    ax.plot([0, 1], [0, 1], linestyle="--", label="Ngau nhien")
+    ax.set_xlabel("False Positive Rate")
+    ax.set_ylabel("True Positive Rate")
+    ax.set_title("Duong cong ROC - Bidirectional LSTM")
+    ax.legend(loc="lower right")
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(output_dir / "bilstm_roc_curve.png", dpi=180)
+    plt.close(fig)
+
+    pr_precision, pr_recall, _ = precision_recall_curve(
+        y_true,
+        probabilities,
+        pos_label=POSITIVE_LABEL,
+    )
+    fig, ax = plt.subplots(figsize=(7, 5))
+    ax.plot(
+        pr_recall,
+        pr_precision,
+        label=f"BiLSTM (AP = {average_precision:.4f})",
+    )
+    ax.set_xlabel("Recall")
+    ax.set_ylabel("Precision")
+    ax.set_title("Duong cong Precision-Recall - Bidirectional LSTM")
+    ax.legend(loc="lower left")
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(output_dir / "bilstm_pr_curve.png", dpi=180)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6, 5))
+    ConfusionMatrixDisplay(
+        confusion_matrix=cm,
+        display_labels=["HAM", "SPAM/SCAM"],
+    ).plot(cmap="Blues", values_format="d", ax=ax)
+    ax.set_title("Confusion Matrix - Bidirectional LSTM")
+    fig.tight_layout()
+    fig.savefig(output_dir / "bilstm_confusion_matrix.png", dpi=180)
+    plt.close(fig)
 
 
 def build_model(vocabulary_size, configuration):
@@ -412,6 +520,12 @@ def train_and_evaluate(epochs, batch_size, device_name):
         device,
     )
     test_predictions = (test_probabilities >= decision_threshold).astype(np.int64)
+    test_confusion = confusion_matrix(
+        test_labels,
+        test_predictions,
+        labels=[0, 1],
+    )
+    tn, fp, fn, tp = test_confusion.ravel()
 
     metrics = {
         "accuracy": float(accuracy_score(test_labels, test_predictions)),
@@ -443,6 +557,10 @@ def train_and_evaluate(epochs, batch_size, device_name):
         "average_precision": float(
             average_precision_score(test_labels, test_probabilities)
         ),
+        "true_negative_ham": int(tn),
+        "false_positive_ham_as_spam": int(fp),
+        "false_negative_spam_as_ham": int(fn),
+        "true_positive_spam": int(tp),
         "embedding_dim": int(selected_configuration["embedding_dim"]),
         "hidden_size": int(selected_configuration["hidden_size"]),
         "dropout": float(selected_configuration["dropout"]),
@@ -515,6 +633,14 @@ def train_and_evaluate(epochs, batch_size, device_name):
         OUTPUT_DIR / "test_predictions.csv",
         index=False,
         encoding="utf-8-sig",
+    )
+    save_evaluation_outputs(
+        OUTPUT_DIR,
+        test_labels,
+        test_probabilities,
+        test_predictions,
+        test_confusion,
+        metrics,
     )
 
     print("\nSelected BiLSTM architecture:", selected_configuration)

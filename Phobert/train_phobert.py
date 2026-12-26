@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import torch
 from sklearn.metrics import (
+    ConfusionMatrixDisplay,
     accuracy_score,
     average_precision_score,
     balanced_accuracy_score,
@@ -15,12 +16,18 @@ from sklearn.metrics import (
     confusion_matrix,
     f1_score,
     matthews_corrcoef,
+    precision_recall_curve,
     precision_score,
     recall_score,
     roc_auc_score,
+    roc_curve,
 )
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -200,6 +207,99 @@ def choose_threshold(y_true, probabilities, min_spam_precision):
     )
     best["precision_constraint_met"] = bool(eligible)
     return best
+
+
+def save_evaluation_outputs(output_dir, y_true, probabilities, predictions, metrics):
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    cm = np.asarray(metrics["confusion_matrix"], dtype=int)
+
+    pd.DataFrame(
+        [
+            {"metric": "Accuracy", "value": metrics["accuracy"]},
+            {"metric": "Precision (Spam)", "value": metrics["precision_spam"]},
+            {"metric": "Recall (Spam)", "value": metrics["recall_spam"]},
+            {"metric": "F1-score (Spam)", "value": metrics["f1_spam"]},
+            {"metric": "ROC-AUC", "value": metrics["roc_auc"]},
+            {"metric": "Average Precision (PR)", "value": metrics["average_precision"]},
+        ]
+    ).to_csv(
+        output_dir / "phobert_evaluation_metrics.csv",
+        index=False,
+        encoding="utf-8-sig",
+    )
+
+    names = ["Accuracy", "Precision", "Recall", "F1-score", "ROC-AUC"]
+    values = [
+        metrics["accuracy"],
+        metrics["precision_spam"],
+        metrics["recall_spam"],
+        metrics["f1_spam"],
+        metrics["roc_auc"],
+    ]
+    colors = ["#4472C4", "#ED7D31", "#70AD47", "#A5A5A5", "#5B9BD5"]
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    bars = ax.bar(names, values, color=colors)
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("Gia tri")
+    ax.set_title("Bang ket qua danh gia - PhoBERT-base", pad=24)
+    ax.grid(axis="y", alpha=0.25)
+    for bar, value in zip(bars, values):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 0.025,
+            f"{value:.2%}",
+            ha="center",
+            va="bottom",
+            fontsize=10,
+            fontweight="bold",
+        )
+    fig.tight_layout()
+    fig.savefig(output_dir / "phobert_metrics_bar_chart.png", dpi=180)
+    plt.close(fig)
+
+    fpr, tpr, _ = roc_curve(y_true, probabilities)
+    fig, ax = plt.subplots(figsize=(7, 5))
+    ax.plot(fpr, tpr, label=f"PhoBERT (AUC = {metrics['roc_auc']:.4f})")
+    ax.plot([0, 1], [0, 1], linestyle="--", label="Ngau nhien")
+    ax.set_xlabel("False Positive Rate")
+    ax.set_ylabel("True Positive Rate")
+    ax.set_title("Duong cong ROC - PhoBERT-base")
+    ax.legend(loc="lower right")
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(output_dir / "phobert_roc_curve.png", dpi=180)
+    plt.close(fig)
+
+    pr_precision, pr_recall, _ = precision_recall_curve(
+        y_true,
+        probabilities,
+        pos_label=POSITIVE_LABEL,
+    )
+    fig, ax = plt.subplots(figsize=(7, 5))
+    ax.plot(
+        pr_recall,
+        pr_precision,
+        label=f"PhoBERT (AP = {metrics['average_precision']:.4f})",
+    )
+    ax.set_xlabel("Recall")
+    ax.set_ylabel("Precision")
+    ax.set_title("Duong cong Precision-Recall - PhoBERT-base")
+    ax.legend(loc="lower left")
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(output_dir / "phobert_pr_curve.png", dpi=180)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6, 5))
+    ConfusionMatrixDisplay(
+        confusion_matrix=cm,
+        display_labels=["HAM", "SPAM/SCAM"],
+    ).plot(cmap="Blues", values_format="d", ax=ax)
+    ax.set_title("Confusion Matrix - PhoBERT-base")
+    fig.tight_layout()
+    fig.savefig(output_dir / "phobert_confusion_matrix.png", dpi=180)
+    plt.close(fig)
 
 
 def make_collator(tokenizer):
@@ -732,6 +832,13 @@ def main():
         output_dir / "test_predictions.csv",
         index=False,
         encoding="utf-8-sig",
+    )
+    save_evaluation_outputs(
+        output_dir,
+        y_test,
+        test_probabilities,
+        predictions,
+        test_metrics,
     )
 
     print("\nTest metrics:")

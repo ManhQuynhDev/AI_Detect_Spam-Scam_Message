@@ -5,9 +5,17 @@ import json
 import joblib
 import numpy as np
 import re
+import sys
 
 from text_normalization import normalize_vietnamese_text
-from model_postprocessing import apply_risk_override
+
+try:
+    from model_postprocessing import apply_risk_override
+except ModuleNotFoundError:
+    sys_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if sys_path not in sys.path:
+        sys.path.insert(0, sys_path)
+    from model_postprocessing import apply_risk_override
 
 # ==========================================
 # CONFIGURATION
@@ -89,11 +97,51 @@ SPAM_KEYWORD_GROUPS = {
     ],
     "thuong/phan thuong va uy don": [
         "trung thuong", "nhan qua", "qua tang mien phi",
-        "nop phi nhan qua", "phi nhan qua", "hoan tien ngay"
+        "nop phi nhan qua", "phi nhan qua", "hoan tien ngay",
+        "trung giai", "trung giai nhat", "may man trung giai",
+        "giai nhat", "tri an khach hang", "xe may sh",
+        "lam thu tuc nhan giai", "lien he zalo"
     ],
     "co quan gia mao": [
         "co quan chuc nang", "cong an yeu cau",
         "ngan hang yeu cau", "xac minh danh tinh"
+    ],
+    "duong link/phien ban gia mao": [
+        "vao link", "vao duong link", "kiem tra tai",
+        "dang ky tai khoan", "kich hoat tai", "xac minh ngay",
+        "bao mat tai khoan", "doi thiet bi", "nhan kich hoat"
+    ],
+    "xam pham tai khoan/tai san": [
+        "tai khoan bi khoa", "tai khoan tam khoa",
+        "tai khoan tam ngung", "mat tai san",
+        "tai khoan cua ban bi", "dang nhap doi ma",
+        "ro ri thong tin", "nghi ngo ro ri"
+    ],
+    "nho nop tien/phi": [
+        "nop tien", "chuyen tien", "thanh toan phi",
+        "phi giao thong", "phi ho so", "phi dang ky",
+        "dat coc", "coc tien", "phi nhan"
+    ],
+    "no vay/phat hanh": [
+        "khoan vay", "tra tien", "tien phat",
+        "no vay", "xu ly viec", "vi pham",
+        "khong tra no", "pham hanh chinh"
+    ],
+    "viec lam qua mang": [
+        "viec lam tai nha", "viec online", "job online",
+        "nhiem vu like", "lam viec ban thoi gian",
+        "tuyen dung", "thu nhap", "luong cao",
+        "nhan tien luong"
+    ],
+    "dau tu/tai chinh rui ro": [
+        "nhom dau tu", "la 20", "lai suat",
+        "cho vay", "vay tien", "khoan vay",
+        "chung khoan", "loi nhuan cao"
+    ],
+    "het han uu dai/diem": [
+        "diem sap het han", "uu dai sap het han",
+        "ma khao het han", "hoan tien sap het han",
+        "doi diem", "doi qua", "the khuyen mai"
     ],
 }
 
@@ -153,18 +201,6 @@ def find_model_evidence(message_matrix, model, vectorizer, positive_label, limit
 
     feature_ids = row.indices
     tfidf_values = row.data
-    phrase_mask = np.array(
-        [
-            len(feature_names[index].split()) >= 2
-            for index in feature_ids
-        ],
-        dtype=bool,
-    )
-    feature_ids = feature_ids[phrase_mask]
-    tfidf_values = tfidf_values[phrase_mask]
-    if len(feature_ids) == 0:
-        return [], []
-
     class_scores = model.feature_log_prob_
     score_difference = (
         class_scores[positive_index, feature_ids]

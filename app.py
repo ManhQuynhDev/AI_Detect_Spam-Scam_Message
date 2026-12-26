@@ -27,7 +27,7 @@ from predict_mnb import (
     predict_message,
 )
 from text_normalization import normalize_vietnamese_text
-from model_postprocessing import apply_risk_override
+from model_postprocessing import apply_risk_override, ensure_spam_evidence
 
 
 model, vectorizer, threshold, positive_label = load_model()
@@ -367,23 +367,34 @@ def predict_with_random_forest(message):
 
 
 def add_keyword_evidence(result, message):
+    spam_indicators = find_keyword_indicators(
+        message,
+        SPAM_KEYWORD_GROUPS,
+    )
+    ham_indicators = find_keyword_indicators(
+        message,
+        HAM_KEYWORD_GROUPS,
+    )
+    matching_phrases = find_matching_phrases(
+        message,
+        SPAM_KEYWORD_GROUPS,
+    )
+    existing_model_evidence = result.get("model_evidence")
+    if not isinstance(existing_model_evidence, list):
+        existing_model_evidence = []
+
     result.update(
         {
             "evidence_sufficient": True,
-            "spam_indicators": find_keyword_indicators(
-                message,
-                SPAM_KEYWORD_GROUPS,
-            ),
-            "ham_indicators": find_keyword_indicators(
-                message,
-                HAM_KEYWORD_GROUPS,
-            ),
-            "model_evidence": find_matching_phrases(
-                message,
-                SPAM_KEYWORD_GROUPS,
-            ),
+            "spam_indicators": spam_indicators,
+            "ham_indicators": ham_indicators,
+            "model_evidence": list(dict.fromkeys(
+                existing_model_evidence + matching_phrases
+            )),
         }
     )
+    if result.get("predicted_label") == 1:
+        ensure_spam_evidence(message, 1, result)
     return result
 
 
@@ -1137,6 +1148,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border: 1px solid var(--border);
       border-radius: 16px;
       background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(30, 41, 59, 0.42));
+    }
+
+    .risk-meter,
+    .risk-meter-head span,
+    .risk-meter-number,
+    .risk-scale {
+      color: #fff !important;
     }
 
     .risk-meter-head {
@@ -2180,10 +2198,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <main class="shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">🛡</div>
+        <img src="https://img.magnific.com/vector-mien-phi/nen-bao-dong-canh-bao-de-ngan-chan-gian-lan_1017-45281.jpg?semt=ais_hybrid&w=740&q=80" alt="A bold red scam alert ribbon with a yellow warning triangle and exclamation mark against a plain light background, displaying the urgent text SCAM ALERT" class="brand-mark" />
         <div>
           <h1 data-i18n="appTitle">Bộ phát hiện Spam / Scam bằng AI</h1>
-          <p id="modelName" data-i18n="modelName">Multinomial Naive Bayes • TF-IDF</p>
+          <p id="modelName" data-i18n="modelName">Nhóm 21: Hệ thống AI phát hiện và phân loại tin nhắn Spam/Scam</p>
         </div>
       </div>
       <div class="top-actions">
@@ -2270,7 +2288,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         <div class="examples">
           <button class="example" type="button"
-            data-text="Tai khoan cua ban se bi khoa. Truy cap http://example.com de xac minh ngay."
+            data-text="Chúc mừng số điện thoại của quý khách đã may mắn trúng giải nhất chương trình tri ân khách hàng năm 2026 gồm 01 xe máy SH150i và 50 triệu đồng tiền mặt. Vui lòng liên hệ Zalo 09xx.xxx.xxx để làm thủ tục nhận giải."
             data-i18n="spamExample">Ví dụ Spam</button>
           <button class="example" type="button"
             data-text="Tai khoan cua ban da nhan duoc 500000 VND. Cam on ban da su dung dich vu."
@@ -2322,7 +2340,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <section class="page-view" id="learnPage">
       <div class="learn-hero">
-        <div class="learn-kicker"><span>✦</span><span data-i18n="learnKicker">CẨM NANG AN TOÀN SỐ</span></div>
+        <div class="learn-kicker"><span data-i18n="learnKicker">CẨM NANG AN TOÀN SỐ</span></div>
         <h2 data-i18n="learnTitle">Nhận diện chiêu trò. Bảo vệ chính mình.</h2>
         <p data-i18n="learnIntro">
           Spam và lừa đảo thường lợi dụng sự tin tưởng, cảm giác khẩn cấp hoặc lời hứa hấp dẫn để khiến người nhận hành động vội vàng. Hiểu cách chúng tác động giúp bạn có thêm thời gian dừng lại và xác minh.
@@ -2400,7 +2418,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const translations = {
       vi: {
         appTitle: "Bộ phát hiện Spam / Scam bằng AI",
-        modelName: "Multinomial Naive Bayes • TF-IDF",
+        modelName: "Nhóm 21: Hệ thống AI phát hiện và phân loại tin nhắn Spam/Scam",
         modelNameLogisticRegression: "Logistic Regression • TF-IDF",
         modelNameTfidfMlp: "Multilayer Perceptron • TF-IDF",
         modelNameCnn1d: "CNN 1D • Token + Embedding",
@@ -3435,6 +3453,11 @@ class SpamAppHandler(BaseHTTPRequestHandler):
             if overridden_label is not None:
                 result["predicted_label"] = int(overridden_label)
             result["postprocess_override"] = overridden_label
+            ensure_spam_evidence(
+                message,
+                result.get("predicted_label"),
+                result,
+            )
 
             result["model"] = selected_model
             self.send_json(HTTPStatus.OK, result)

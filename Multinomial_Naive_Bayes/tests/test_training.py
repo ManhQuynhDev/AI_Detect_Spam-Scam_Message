@@ -62,7 +62,7 @@ class ThresholdSelectionTests(unittest.TestCase):
         ]
 
         manual = data[data[ID_COLUMN].astype(str).str.startswith("manual_")]
-        self.assertEqual(len(manual), 20)
+        self.assertEqual(len(manual), 21)
         for example in examples:
             row = manual[manual[TEXT_COLUMN] == example]
             self.assertEqual(len(row), 1)
